@@ -3,6 +3,7 @@
 !uv.lock
 !backend/
 !backend/**/*.py
+!backend/**/templates/**/*.html
 !backend/start.sh
 !frontend/
 !frontend/package*.json

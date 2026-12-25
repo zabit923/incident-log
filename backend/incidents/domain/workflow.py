@@ -6,6 +6,7 @@ _NEXT_STATUS: dict[Status, Status | None] = {
     Status.IN_PROGRESS: Status.RESOLVED,
     Status.RESOLVED: None,
 }
+TRANSITION_TARGETS = [status for status in _NEXT_STATUS.values() if status is not None]
 
 
 def next_status_for(current: Status) -> Status | None:

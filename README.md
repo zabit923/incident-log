@@ -1,6 +1,8 @@
 # Журнал инцидентов
 
-[Демо](https://test.front.startunity.tw1.su/) · [API](https://test.api.startunity.tw1.su/) · Django REST Framework, SQLite, Nuxt 3 и Vue 3
+[Демо](https://test.front.startunity.tw1.su/) · [Swagger UI](https://test.api.startunity.tw1.su/api/docs/) · [ReDoc](https://test.api.startunity.tw1.su/api/redoc/) · [OpenAPI JSON](https://test.api.startunity.tw1.su/api/schema/)
+
+Django REST Framework, SQLite, Nuxt 3 и Vue 3.
 
 ## Запуск проекта
 
@@ -12,17 +14,19 @@ docker compose up -d --build --wait
 
 Откройте [локальный журнал](http://127.0.0.1:18901/). При запуске Django применяет миграции и добавляет три примера. Команда `docker compose down` сохраняет данные SQLite в томе Docker.
 
+В [локальном Swagger UI](http://127.0.0.1:18900/api/docs/) нажмите **Authorize**, введите `uk` или `m01` и подтвердите выбор. В методе GET нажмите **Try it out** → **Execute**. Для PATCH укажите ID и передайте значение из `next_status` в поле `status`. На демосервере изменения видны всем.
+
 ## Запуск тестов
 
-Выполняйте команды из корня проекта. Django создаёт временную базу для тестов. При успешном завершении выводится `OK`.
+В наборе 21 тест. Выполняйте команды из корня проекта. Django создаёт временную базу для тестов. При успешном завершении выводится `OK`.
 
-**Все 19 тестов в запущенном Docker Compose**
+**В запущенном Docker Compose**
 
 ```sh
 docker compose exec -T api python manage.py test -v 2
 ```
 
-**Все 19 тестов без Docker** (uv и Python 3.12)
+**Без Docker** (uv и Python 3.12)
 
 ```sh
 uv run --locked python backend/manage.py test -v 2
