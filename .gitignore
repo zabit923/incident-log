@@ -1,0 +1,13 @@
+.idea/
+.vscode/
+.DS_Store
+.env
+.venv/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*.sqlite3*
+node_modules/
+.nuxt/
+.output/
+*.zip
